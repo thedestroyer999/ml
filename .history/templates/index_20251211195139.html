@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komparasi Model ML - Stroke Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1> Analisa Risiko Kesehatan</h1>
+                <p> Random Forest vs Support Vector Machine (SVM)</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <form action="/" method="POST" class="prediction-form">
+                
+                <div class="form-section">
+                    <h3>👤 Data Pribadi</h3>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="age">Umur</label>
+                            <input type="number" id="age" name="age" required placeholder="Contoh: 45" min="1" max="120">
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="Male">Laki-laki 👨</option>
+                                <option value="Female">Perempuan 👩</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="ever_married">Status Menikah</label>
+                            <select id="ever_married" name="ever_married">
+                                <option value="Yes">Sudah Menikah</option>
+                                <option value="No">Belum Menikah</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="work_type">Tipe Pekerjaan</label>
+                            <select id="work_type" name="work_type">
+                                <option value="Private">Swasta</option>
+                                <option value="Self-employed">Wiraswasta</option>
+                                <option value="Govt_job">PNS/BUMN</option>
+                                <option value="children">Pelajar/Anak</option>
+                                <option value="Never_worked">Belum Bekerja</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="Residence_type">Tipe Tempat Tinggal</label>
+                            <select id="Residence_type" name="Residence_type">
+                                <option value="Urban">Perkotaan (Urban)</option>
+                                <option value="Rural">Pedesaan (Rural)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🩺 Indikator Kesehatan & Gaya Hidup</h3>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="avg_glucose_level">Rata-rata Gula Darah</label>
+                            <input type="number" step="0.01" id="avg_glucose_level" name="avg_glucose_level" required placeholder="Contoh: 105.5">
+                        </div>
+                        <div class="input-group">
+                            <label for="bmi">Body Mass Index (BMI)</label>
+                            <input type="number" step="0.1" id="bmi" name="bmi" required placeholder="Contoh: 28.4">
+                        </div>
+                         <div class="input-group">
+                            <label for="hypertension">Riwayat Hipertensi</label>
+                            <select id="hypertension" name="hypertension">
+                                <option value="0">Tidak Ada</option>
+                                <option value="1">Ya, Ada</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="heart_disease">Riwayat Penyakit Jantung</label>
+                            <select id="heart_disease" name="heart_disease">
+                                <option value="0">Tidak Ada</option>
+                                <option value="1">Ya, Ada</option>
+                            </select>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="smoking_status">Status Merokok</label>
+                            <select id="smoking_status" name="smoking_status">
+                                <option value="never smoked">Tidak Pernah Merokok 🚭</option>
+                                <option value="formerly smoked">Sudah Berhenti Merokok</option>
+                                <option value="smokes">Perokok Aktif 🚬</option>
+                                <option value="Unknown">Tidak Diketahui</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                     JALANKAN ANALISA KOMPARASI
+                </button>
+            </form>
+
+            {% if result %}
+            <div id="results-section" class="comparison-container">
+                <h2 class="results-title">✨ Hasil Prediksi AI</h2>
+                
+                <div class="models-wrapper">
+                    
+                    <div class="model-card {{ result.rf.class }}">
+                        <div class="card-header">
+                            <h3>🌲 Random Forest</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item" title="Akurasi Total">
+                                    <span class="stat-val">{{ result.rf.metrics.acc }}%</span>
+                                    <span class="stat-label">Accuracy</span>
+                                </div>
+                                <div class="stat-item" title="Ketepatan Prediksi Positif">
+                                    <span class="stat-val">{{ result.rf.metrics.prec }}%</span>
+                                    <span class="stat-label">Precision</span>
+                                </div>
+                                <div class="stat-item" title="Kemampuan Menemukan Positif">
+                                    <span class="stat-val">{{ result.rf.metrics.rec }}%</span>
+                                    <span class="stat-label">Recall</span>
+                                </div>
+                                <div class="stat-item" title="Rata-rata Harmornik">
+                                    <span class="stat-val">{{ result.rf.metrics.f1 }}%</span>
+                                    <span class="stat-label">F1-Score</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="status-label">{{ result.rf.label }}</div>
+                            
+                            <div class="probability-section">
+                                <div class="prob-info">
+                                    <span>Tingkat Keyakinan:</span>
+                                    <strong>{{ result.rf.prob }}%</strong>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill {{ result.rf.class }}" style="width: {{ result.rf.prob }}%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="suggestion-box {{ result.rf.class }}">
+                                {{ result.rf.suggestion }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vs-badge">VS</div>
+
+                    <div class="model-card {{ result.svm.class }}">
+                        <div class="card-header">
+                            <h3>📈 SVM (Support Vector Machine)</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-val">{{ result.svm.metrics.acc }}%</span>
+                                    <span class="stat-label">Accuracy</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-val">{{ result.svm.metrics.prec }}%</span>
+                                    <span class="stat-label">Precision</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-val">{{ result.svm.metrics.rec }}%</span>
+                                    <span class="stat-label">Recall</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-val">{{ result.svm.metrics.f1 }}%</span>
+                                    <span class="stat-label">F1-Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="status-label">{{ result.svm.label }}</div>
+                            
+                             <div class="probability-section">
+                                <div class="prob-info">
+                                    <span>Tingkat Keyakinan:</span>
+                                    <strong>{{ result.svm.prob }}%</strong>
+                                </div>
+                                <div class="progress-bar-bg">
+                                     <div class="progress-bar-fill {{ result.svm.class }}" style="width: {{ result.svm.prob }}%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="suggestion-box {{ result.svm.class }}">
+                                {{ result.svm.suggestion }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conclusion">
+                    <h4>💡 Insight Analisa</h4>
+                    <p>
+                    {% if result.rf.prob > result.svm.prob %}
+                        Model <strong>Random Forest</strong> mendeteksi tingkat risiko yang lebih tinggi ({{ result.rf.prob }}%) pada pasien ini dibandingkan SVM.
+                    {% elif result.svm.prob > result.rf.prob %}
+                         Model <strong>SVM</strong> mendeteksi tingkat risiko yang lebih tinggi ({{ result.svm.prob }}%) pada pasien ini dibandingkan Random Forest.
+                    {% else %}
+                        Kedua model memberikan prediksi tingkat risiko yang sama persis ({{ result.rf.prob }}%).
+                    {% endif %}
+                    <br><small>Perbedaan hasil adalah wajar karena karakteristik matematis kedua algoritma yang berbeda dalam memproses data.</small>
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% if result %}
+<script>
+    document.getElementById("results-section").scrollIntoView({behavior: 'smooth'});
+</script>
+{% endif %}
+
+</body>
+</html>

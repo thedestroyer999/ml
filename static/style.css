@@ -1,0 +1,406 @@
+/* --- CSS Variables & Reset --- */
+:root {
+    --primary-color: #4F46E5; /* Indigo modern */
+    --primary-dark: #4338CA;
+    --secondary-color: #64748b;
+    --bg-color: #F3F4F6;
+    --card-bg: #ffffff;
+    --text-dark: #1F2937;
+    --text-muted: #6B7280;
+    --success-color: #10B981; /* Emerald Green */
+    --success-bg: #D1FAE5;
+    --danger-color: #EF4444; /* Rose Red */
+    --danger-bg: #FEE2E2;
+    --border-radius: 12px;
+    --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Layout Containers --- */
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 800px; /* Sedikit lebih lebar */
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+/* --- Header --- */
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 30px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hiasan background header */
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
+    background-size: 20px 20px;
+    opacity: 0.3;
+    transform: rotate(30deg);
+    pointer-events: none;
+}
+
+.header-content { position: relative; z-index: 1; }
+.header h1 { margin: 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; }
+.header p { margin: 8px 0 0; opacity: 0.9; font-size: 1rem; }
+
+.content { padding: 30px 25px; }
+
+/* --- Form Styling --- */
+.form-section {
+    margin-bottom: 30px;
+    border-bottom: 2px dashed #E5E7EB;
+    padding-bottom: 25px;
+}
+.form-section:last-of-type { border-bottom: none; }
+
+.form-section h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Menggunakan CSS Grid untuk layout form yang responsif */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Otomatis 1 atau 2 kolom */
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group.full-width {
+    grid-column: 1 / -1; /* Span ke semua kolom */
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--secondary-color);
+}
+
+input, select {
+    padding: 12px 15px;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: #F9FAFB;
+    transition: all 0.3s ease;
+    width: 100%; /* Pastikan input memenuhi container */
+}
+
+/* Custom style untuk select agar tidak terlihat default */
+select {
+    appearance: none; /* Hapus panah default browser */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 40px; /* Beri ruang untuk ikon panah */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); /* Ring halus saat fokus */
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(79, 70, 229, 0.3);
+}
+.btn-submit:active { transform: translateY(0); }
+
+
+/* --- Results Section Styling --- */
+.comparison-container {
+    margin-top: 40px;
+    border-top: 2px solid #E5E7EB;
+    padding-top: 30px;
+    animation: slideUp 0.6s ease-out;
+}
+
+.results-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+.models-wrapper {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Kartu Model */
+.model-card {
+    flex: 1;
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 0; /* Padding dipindah ke header/body */
+    box-shadow: var(--box-shadow);
+    border: 2px solid transparent;
+    transition: transform 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.model-card:hover { transform: translateY(-5px); }
+
+.card-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #E5E7EB;
+    background-color: #F9FAFB;
+}
+
+.model-card h3 { margin: 0 0 10px 0; font-size: 1.2rem; }
+
+.accuracy-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #E5E7EB;
+    color: var(--secondary-color);
+}
+
+.card-body {
+    padding: 25px 20px;
+    text-align: center;
+    flex-grow: 1; /* Agar tinggi kartu sama */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status-label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Styling spesifik berdasarkan hasil (Success/Danger) */
+.model-card.success { border-color: var(--success-color); }
+.model-card.success .card-header { background-color: var(--success-bg); color: #065F46; }
+.model-card.success .status-label { color: var(--success-color); }
+
+.model-card.danger { border-color: var(--danger-color); }
+.model-card.danger .card-header { background-color: var(--danger-bg); color: #991B1B; }
+.model-card.danger .status-label { color: var(--danger-color); }
+
+
+/* Progress Bar Visual */
+.probability-section {
+    text-align: left;
+}
+
+.prob-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+}
+.prob-info strong { color: var(--text-dark); font-size: 1.1rem; }
+
+.progress-bar-bg {
+    height: 12px;
+    background-color: #E5E7EB;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease-in-out; /* Animasi saat loading */
+}
+.progress-bar-fill.success { background-color: var(--success-color); }
+.progress-bar-fill.danger { background-color: var(--danger-color); }
+
+
+/* VS Badge */
+.vs-badge {
+    align-self: center;
+    background-color: var(--text-dark);
+    color: white;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 2;
+    flex-shrink: 0; /* Jangan mengecil */
+}
+
+
+/* Conclusion Box */
+.conclusion {
+    margin-top: 40px;
+    background-color: #F0F9FF; /* Light blue tint */
+    border-left: 5px solid var(--primary-color);
+    padding: 20px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.conclusion h4 { margin: 0 0 10px 0; color: var(--primary-dark); display: flex; align-items: center; gap: 8px;}
+.conclusion p { margin: 0; color: #334155; line-height: 1.6; }
+.conclusion small { display: block; margin-top: 10px; color: var(--secondary-color); }
+
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 768px) {
+    .header { padding: 25px 15px; }
+    .header h1 { font-size: 1.5rem; }
+    .content { padding: 25px 15px; }
+    
+    /* Di layar tablet/HP, form jadi 1 kolom */
+    .form-grid { grid-template-columns: 1fr; }
+    
+    /* Di layar tablet/HP, hasil model ditumpuk vertikal */
+    .models-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .vs-badge {
+        margin: -15px auto; /* Posisi di tengah antar kartu */
+        transform: rotate(90deg); /* VS jadi vertikal */
+    }
+    .model-card:hover { transform: none; } /* Matikan hover effect di touch screen */
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- Styling Kotak Saran --- */
+.suggestion-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: left;
+    border: 1px solid transparent;
+}
+
+/* Jika Aman (Success) - Latar Hijau Muda */
+.suggestion-box.success {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border-color: #A7F3D0;
+}
+
+/* Jika Bahaya (Danger) - Latar Merah Muda */
+.suggestion-box.danger {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border-color: #FECACA;
+}
+/* --- Stats Grid (New) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Kolom sama besar */
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.stat-val {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--secondary-color);
+    margin-top: 2px;
+}
+
+/* Penyesuaian responsif untuk layar kecil */
+@media (max-width: 400px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr); /* Jadi 2 baris jika layar sempit */
+    }
+}
